@@ -51,20 +51,20 @@ install-dev:
 # Run tests
 test:
 	@echo "Running tests..."
-	pytest tests/ -v --cov=$(PACKAGE_NAME) --cov-report=html --cov-report=term
+	PYTHONPATH=src pytest tests/ -v --cov=src/$(PACKAGE_NAME) --cov-report=html --cov-report=term
 
 # Run linting checks
 lint:
 	@echo "Running linting checks..."
-	flake8 $(PACKAGE_NAME)/ main.py
-	mypy $(PACKAGE_NAME)/ main.py
+	flake8 src/$(PACKAGE_NAME)/ main.py
+	PYTHONPATH=src mypy src/$(PACKAGE_NAME)/ main.py
 	@echo "Linting completed!"
 
 # Format code
 format:
 	@echo "Formatting code..."
-	black $(PACKAGE_NAME)/ main.py
-	isort $(PACKAGE_NAME)/ main.py
+	black src/$(PACKAGE_NAME)/ main.py
+	isort src/$(PACKAGE_NAME)/ main.py
 	@echo "Code formatting completed!"
 
 # Clean up build artifacts and cache

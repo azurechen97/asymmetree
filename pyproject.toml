@@ -23,7 +23,7 @@ license = "GPL-3.0-or-later"
 license-files = ["LICEN[CS]E*", "vendored/licenses/*.txt", "AUTHORS.md"]
 
 [tool.hatch.version]
-path = "asymmetree/__init__.py"
+path = "src/asymmetree/__init__.py"
 
 [dependency-groups]
 dev = [

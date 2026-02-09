@@ -21,7 +21,7 @@ AsymmeTree is an interactive decision tree classifier specifically designed for 
 git clone https://github.com/azurechen97/asymmetree.git
 
 # Install asymmetree
-pip install -e asymmetree/
+pip install -e .
 ```
 
 ## 🔧 Quick Start

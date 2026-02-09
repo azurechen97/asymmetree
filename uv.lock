@@ -4,7 +4,7 @@ requires-python = ">=3.12"
 
 [[package]]
 name = "asymmetree"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "numba" },
     { name = "numpy" },

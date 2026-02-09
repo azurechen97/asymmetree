@@ -13,6 +13,11 @@ def pytest_configure(config):
     warnings.filterwarnings("ignore", category=UserWarning)
     warnings.filterwarnings("ignore", category=FutureWarning)
 
+    # Add src to python path to allow importing asymmetree
+    import sys
+    from pathlib import Path
+    sys.path.append(str(Path(__file__).parents[1] / "src"))
+
 
 @pytest.fixture(scope="session", autouse=True)
 def setup_test_environment():

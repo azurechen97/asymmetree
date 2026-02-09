@@ -21,5 +21,4 @@ htmlcov/
 dummy_data.csv
 
 data/
-
-scratch.ipynb
+local/

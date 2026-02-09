@@ -7,10 +7,13 @@ A command-line interface to demonstrate and use AsymmeTree for imbalanced classi
 
 import argparse
 import sys
-import pandas as pd
-import numpy as np
 from pathlib import Path
 
+# Add src to python path to allow importing asymmetree
+sys.path.append(str(Path(__file__).parent / "src"))
+
+import pandas as pd
+import numpy as np
 from asymmetree import AsymmeTree
 
 

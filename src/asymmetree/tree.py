@@ -738,7 +738,7 @@ class AsymmeTree:
             total_pos=total_pos,
         )
 
-    def continue_fit(self, id, auto=False):
+    def continue_fit(self, id, auto=False, overwrite=False):
         """Continue building the tree from a specific node.
 
         Resumes tree construction from the specified node, useful for partial
@@ -747,6 +747,7 @@ class AsymmeTree:
         Args:
             id (int): ID of node to continue building from.
             auto (bool): Whether to build automatically. Defaults to False.
+            overwrite (bool): Whether to overwrite existing children. Defaults to False.
 
         Raises:
             ValueError: If node with given ID is not found.
@@ -765,11 +766,12 @@ class AsymmeTree:
             extra_metrics_data = None
         if not node.is_leaf and isinstance(node.children, list):
             self.print(self.tree, current_node=node, show_metrics=self.show_metrics)
-            warning_msg = self._ask(
-                f"WARNING: This operation will OVERWRITE the children of node {id}. Continue? (y/N): "
-            )
-            if warning_msg.lower() != "y":
-                return
+            if not overwrite:
+                warning_msg = self._ask(
+                    f"WARNING: This operation will OVERWRITE the children of node {id}. Continue? (y/N): "
+                )
+                if warning_msg.lower() != "y":
+                    return
             self.clear_children(id)
 
         self._build_tree(

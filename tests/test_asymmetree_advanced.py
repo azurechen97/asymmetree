@@ -161,7 +161,7 @@ class TestAsymmeTreeAdvanced:
         # Continue fitting from root (if split was successful)
         if len(tree.node_dict) > 1:
             initial_node_count = len(tree.node_dict)
-            tree.continue_fit(id=0, auto=True)
+            tree.continue_fit(id=0, auto=True, overwrite=True)
 
             # Verify tree may have grown (or stayed same if no good splits)
             assert len(tree.node_dict) >= initial_node_count
